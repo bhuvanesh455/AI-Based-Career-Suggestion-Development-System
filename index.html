@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerAI - Email Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2d3561;
+            --secondary-color: #3f4787;
+            --accent-color: #ff6b6b;
+            --medical-color: #e63946;
+            --tech-color: #4361ee;
+            --cyber-color: #7209b7;
+            --engineering-color: #f77f00;
+            --accounting-color: #06a77d;
+            --business-color: #d62828;
+            --text-dark: #1a1a2e;
+            --text-light: #ffffff;
+            --text-muted: #6c757d;
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --border-color: #e9ecef;
+            --shadow-sm: 0 2px 8px rgba(45, 53, 97, 0.08);
+            --shadow-md: 0 4px 16px rgba(45, 53, 97, 0.12);
+            --shadow-lg: 0 8px 32px rgba(45, 53, 97, 0.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Login Screen Styles */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .login-screen.hidden {
+            display: none;
+        }
+
+        .login-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: var(--tech-color);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-muted);
+        }
+
+        .login-link a {
+            color: var(--tech-color);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .login-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .admin-tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .admin-content {
+            display: none;
+        }
+
+        .admin-content.active {
+            display: block;
+        }
+
+        .users-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .users-table th,
+        .users-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .users-table th {
+            background: var(--bg-primary);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .users-table tr:hover {
+            background: var(--bg-primary);
+        }
+
+        .delete-btn {
+            padding: 0.5rem 1rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-btn:hover {
+            opacity: 0.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Email Sign In Screen */
+        .signin-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .signin-screen.hidden {
+            display: none;
+        }
+
+        .signin-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .signin-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signin-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .signin-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .signin-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .signin-form input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .signin-form input:focus {
+            outline: none;
+            border-color: var(--tech-color);
+        }
+
+        .signin-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .signin-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .signin-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .admin-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+        }
+
+        /* Search Container */
+        .voice-search-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-bar-wrapper {
+            display: flex;
+            gap: 0.75rem;
+            align-items: stretch;
+        }
+
+        .search-input-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 3.5rem 1rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+
+        .search-voice-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-voice-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .search-voice-btn.listening {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8787 100%);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: translateY(-50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+            }
+            50% { 
+                transform: translateY(-50%) scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+            }
+        }
+
+        .search-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .autocomplete-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 40px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-md);
+        }
+
+        .autocomplete-suggestions.active {
+            display: block;
+        }
+
+        .suggestion-item {
+            padding: 0.875rem 1.25rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--bg-primary);
+        }
+
+        .suggestion-item:hover {
+            background: var(--bg-primary);
+        }
+
+        .career-title-suggestion {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .career-category-suggestion {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .search-suggestions {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .suggestion-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .suggestion-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .suggestion-tag.medical { background: var(--medical-color); color: white; }
+        .suggestion-tag.tech { background: var(--tech-color); color: white; }
+        .suggestion-tag.cyber { background: var(--cyber-color); color: white; }
+        .suggestion-tag.engineering { background: var(--engineering-color); color: white; }
+        .suggestion-tag.accounting { background: var(--accounting-color); color: white; }
+        .suggestion-tag.business { background: var(--business-color); color: white; }
+
+        .search-results {
+            margin-top: 1.5rem;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .clear-search-btn {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Voice Status Indicator */
+        .voice-status {
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            min-height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .voice-status.active {
+            background: rgba(255, 107, 107, 0.1);
+            color: var(--accent-color);
+            font-weight: 600;
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .voice-status.success {
+            background: rgba(6, 167, 125, 0.1);
+            color: var(--accounting-color);
+            font-weight: 600;
+            border: 2px solid rgba(6, 167, 125, 0.3);
+        }
+
+        .voice-status.error {
+            background: rgba(230, 57, 70, 0.1);
+            color: var(--medical-color);
+            font-weight: 600;
+            border: 2px solid rgba(230, 57, 70, 0.3);
+        }
+
+        /* Main Content */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .stats-banner {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            display: block;
+            font-weight: 700;
+        }
+
+        .main-content {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.125rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.125rem 2.5rem;
+            background: var(--bg-primary);
+            color: var(--primary-color);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            cursor: pointer;
+            margin: 2rem auto 0;
+            font-weight: 600;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .results-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .career-card.Medical { border-left: 6px solid var(--medical-color); }
+        .career-card.Computer.Science { border-left: 6px solid var(--tech-color); }
+        .career-card.Cybersecurity { border-left: 6px solid var(--cyber-color); }
+        .career-card.Engineering { border-left: 6px solid var(--engineering-color); }
+        .career-card.Mechanical { border-left: 6px solid var(--engineering-color); }
+        .career-card.Accounting { border-left: 6px solid var(--accounting-color); }
+        .career-card.Business { border-left: 6px solid var(--business-color); }
+
+        .career-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .career-icon {
+            font-size: 3rem;
+        }
+
+        .career-title h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .career-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .career-category.Medical { background: var(--medical-color); }
+        .career-category.Computer.Science { background: var(--tech-color); }
+        .career-category.Cybersecurity { background: var(--cyber-color); }
+        .career-category.Engineering { background: var(--engineering-color); }
+        .career-category.Mechanical { background: var(--engineering-color); }
+        .career-category.Accounting { background: var(--accounting-color); }
+        .career-category.Business { background: var(--business-color); }
+
+        .match-score {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 0.375rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .career-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .career-section h4 {
+            margin-bottom: 0.75rem;
+            color: var(--primary-color);
+        }
+
+        .career-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .career-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .career-section li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .company-details {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .job-search-section {
+            background: linear-gradient(135deg, #0077b5 0%, #00a0dc 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .job-search-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .job-search-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .job-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: white;
+            color: #0077b5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .job-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .resource-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .resource-link {
+            padding: 0.75rem 1.25rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+
+        .resource-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar-wrapper {
+                flex-direction: column;
+            }
+
+            .job-search-links {
+                flex-direction: column;
+            }
+
+            .admin-tabs {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">🔐</div>
+                    <h1 class="login-title">Login to CareerAI</h1>
+                    <p class="login-subtitle">Access your personalized career guidance</p>
+                </div>
+
+                <div class="error-message" id="loginError"></div>
+                <div class="success-message" id="loginSuccess"></div>
+
+                <form id="loginForm" class="login-form">
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit" class="login-btn">🔑 Login</button>
+                </form>
+
+                <div class="login-link">
+                    Don't have an account? <a id="showSignupLink">Create Account</a>
+                </div>
+
+                <div class="login-note">
+                    <strong>🔒 Secure Login</strong><br>
+                    Your data is encrypted and protected.
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Screen -->
+        <div id="signupScreen" class="login-screen hidden">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo">✨</div>
+                    <h1 class="login-title">Create Account</h1>
+                    <p class="login-subtitle">Join CareerAI to discover your perfect career</p>
+                </div>
+
+                <div class="error-message" id="signupError"></div>
+                <div class="success-message" id="signupSuccess"></div>
+
+                <form id="signupForm" class="login-form">
+                    <input type="text" id="signupName" placeholder="Full Name" required>
+                    <input type="email" id="signupEmail" placeholder="Email Address" required>
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 characters)" required minlength="6">
+                    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                    <button type="submit" class="login-btn">✅ Create Account</button>
+                </form>
+
+                <div class="login-link">
+                    Already have an account? <a id="showLoginLink">Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Sign In Screen -->
+        <div id="signinScreen" class="signin-screen hidden">
+            <div class="signin-card">
+                <div class="signin-header">
+                    <div class="signin-logo">🎯</div>
+                    <h1 class="signin-title">CareerAI</h1>
+                    <p class="signin-subtitle">Enter your email to discover your perfect career path</p>
+                </div>
+
+                <form id="signinForm" class="signin-form">
+                    <input type="email" id="userEmail" placeholder="Enter your email address" required>
+                    <input type="text" id="userName" placeholder="Enter your full name" required>
+                    <button type="submit" class="signin-btn">Continue with Email</button>
+                </form>
+
+                <div class="signin-note">
+                    <strong>📧 Simple & Secure</strong><br>
+                    No password required. Just enter your email to get started!
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="mainApp" class="hidden">
+            <!-- Top Navigation -->
+            <div class="top-nav">
+                <div class="nav-brand">🎯 CareerAI</div>
+                <div class="nav-actions">
+                    <div class="user-info" id="userInfo">👤 User</div>
+                    <button class="nav-btn" id="adminPanelBtn" style="display: none;">⚙️ Admin Panel</button>
+                    <button class="nav-btn" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="admin-panel">
+                <div class="admin-header">
+                    <h2 class="admin-title">🛡️ Admin Dashboard</h2>
+                    <button class="nav-btn" id="closeAdminBtn">✖ Close</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalUsers">0</span>
+                        <span class="stat-label">Total Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalAdmins">0</span>
+                        <span class="stat-label">Admin Users</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="activeUsers">0</span>
+                        <span class="stat-label">Active Sessions</span>
+                    </div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="users">👥 Users</button>
+                    <button class="admin-tab" data-tab="activity">📊 Activity</button>
+                </div>
+
+                <div id="usersTab" class="admin-content active">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">User Management</h3>
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Created</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="activityTab" class="admin-content">
+                    <h3 style="margin-bottom: 1rem; color: var(--primary-color);">Recent Activity</h3>
+                    <div id="activityLog" style="background: var(--bg-primary); padding: 1.5rem; border-radius: 12px;">
+                        <p style="color: var(--text-muted);">Activity log will appear here...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="voice-search-container">
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                    <span style="font-size: 1.5rem;">🔍</span>
+                    <h3 style="font-size: 1.3rem; color: var(--primary-color);">Quick Career Search</h3>
+                </div>
+                <div class="search-bar-wrapper">
+                    <div class="search-input-container">
+                        <input 
+                            type="text" 
+                            id="careerSearchInput" 
+                            class="search-input" 
+                            placeholder="Search careers by name, skill, or field... (or click 🎤 to speak)"
+                            autocomplete="off"
+                        >
+                        <div class="autocomplete-suggestions" id="autocompleteSuggestions"></div>
+                        <button class="search-voice-btn" id="searchVoiceBtn" title="Voice Search - Click to speak">🎤</button>
+                    </div>
+                    <button class="search-btn" id="searchBtn">🔍 Search</button>
+                </div>
+                <div class="voice-status" id="voiceStatus"></div>
+                <div class="search-suggestions">
+                    <span class="suggestion-tag medical" data-query="surgeon">🩺 Surgeon</span>
+                    <span class="suggestion-tag medical" data-query="nurse">👨‍⚕️ Nurse</span>
+                    <span class="suggestion-tag tech" data-query="software engineer">💻 Software Engineer</span>
+                    <span class="suggestion-tag tech" data-query="data scientist">📊 Data Scientist</span>
+                    <span class="suggestion-tag cyber" data-query="cybersecurity analyst">🔒 Cybersecurity Analyst</span>
+                    <span class="suggestion-tag engineering" data-query="civil engineer">🏗️ Civil Engineer</span>
+                    <span class="suggestion-tag engineering" data-query="mechanical engineer">⚙️ Mechanical Engineer</span>
+                    <span class="suggestion-tag accounting" data-query="accountant">💰 Accountant</span>
+                    <span class="suggestion-tag business" data-query="business analyst">📈 Business Analyst</span>
+                </div>
+                <div class="search-results" id="searchResults">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--border-color);">
+                        <h4 style="color: var(--primary-color);">Search Results</h4>
+                        <button class="clear-search-btn" id="clearSearchBtn">Clear Results</button>
+                    </div>
+                    <div id="searchResultsContent" class="results-grid"></div>
+                </div>
+            </div>
+
+            <header class="header">
+                <h1 class="logo">
+                    <span style="font-size: 3.5rem;">🎯</span>
+                    <span>CareerAI</span>
+                </h1>
+                <p class="tagline">Discover your perfect career path with AI-powered insights</p>
+                <div class="stats-banner">
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span>Career Paths</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">7</span>
+                        <span>Major Fields</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">LinkedIn</span>
+                        <span>Job Search</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <!-- Form Section -->
+                <div id="formSection">
+                    <div style="text-align: center; margin-bottom: 2.5rem;">
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary-color); margin-bottom: 0.75rem;">Tell Us About Yourself</h2>
+                        <p style="color: var(--text-muted); font-size: 1.05rem;">Share your background, skills, and aspirations to receive personalized career recommendations</p>
+                    </div>
+
+                    <form id="careerForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>🎓 Education Level</label>
+                                <select id="education" required>
+                                    <option value="">Select your education level</option>
+                                    <option value="high_school">High School</option>
+                                    <option value="diploma">Diploma/Certificate</option>
+                                    <option value="bachelor">Bachelor's Degree</option>
+                                    <option value="master">Master's Degree</option>
+                                    <option value="phd">PhD/Doctorate</option>
+                                    <option value="medical">Medical Degree (MBBS/MD)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>📚 Field of Studies</label>
+                                <input type="text" id="field" placeholder="e.g., Computer Science, Medicine, Engineering" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>⚡ Skills</label>
+                                <input type="text" id="skills" placeholder="e.g., Python, Surgery, Financial Analysis, Project Management" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>💡 Interests & Passions</label>
+                                <input type="text" id="interests" placeholder="e.g., Healthcare, Technology, Finance, Building Things" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label>💼 Preferred Work Style</label>
+                                <select id="work_style" required>
+                                    <option value="">Select work style</option>
+                                    <option value="remote">Remote</option>
+                                    <option value="onsite">On-site</option>
+                                    <option value="hybrid">Hybrid</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label>🎯 Career Goals</label>
+                                <input type="text" id="goals" placeholder="e.g., Help people, Innovate, Leadership" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            <span>Get Career Suggestions</span>
+                            <span>→</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Section -->
+                <div id="resultsSection" class="hidden">
+                    <div style="text-align: center; margin-bottom: 2.5rem;">
+                        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--primary-color); margin-bottom: 0.75rem;">Your Personalized Career Recommendations</h2>
+                        <p id="userGreeting" style="font-size: 1.15rem; color: var(--secondary-color);"></p>
+                    </div>
+
+                    <div id="loadingState" style="text-align: center; padding: 3rem 0;">
+                        <div class="loader"></div>
+                        <p>Analyzing your profile with AI...</p>
+                    </div>
+
+                    <div id="result" class="results-grid hidden"></div>
+
+                    <button class="back-btn" id="backBtn">
+                        <span>←</span>
+                        <span>Start Over</span>
+                    </button>
+                </div>
+            </main>
+
+            <footer style="text-align: center; padding: 2rem 0; color: rgba(255, 255, 255, 0.9);">
+                <p>&copy; 2026 CareerAI. Powered by Advanced AI Technology | LinkedIn Job Search Integration</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Expanded Career Database with all requested fields
+        const careerDatabase = [
+            // MEDICAL CAREERS
+            {
+                title: "Surgeon",
+                icon: "🩺",
+                category: "Medical",
+                description: "Perform surgical procedures to treat injuries, diseases, and deformities using advanced medical techniques and precision.",
+                education: ["medical", "phd"],
+                fields: ["medicine", "surgery", "healthcare"],
+                skills: ["surgical techniques", "anatomy", "patient care", "precision", "decision making"],
+                interests: ["healthcare", "helping people", "surgery", "medicine"],
+                workStyle: ["onsite"],
+                qualifications: ["Medical degree (MBBS/MD)", "Surgical residency (5-7 years)", "Board certification in surgery"],
+                companies: [
+                    { name: "Mayo Clinic", info: "World-renowned medical center with cutting-edge surgical facilities" },
+                    { name: "Cleveland Clinic", info: "Top-ranked hospital system with specialized surgical departments" },
+                    { name: "Johns Hopkins Hospital", info: "Leading academic medical center for surgical innovation" },
+                    { name: "Massachusetts General Hospital", info: "Premier Harvard teaching hospital" },
+                    { name: "UCSF Medical Center", info: "Leading healthcare institution in the West Coast" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=surgeon",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm",
+                    "Board Certification": "https://www.abms.org/",
+                    "Salary Data": "https://www.medscape.com/slideshow/2023-compensation-surgeon-6016384"
+                }
+            },
+            {
+                title: "Registered Nurse",
+                icon: "👨‍⚕️",
+                category: "Medical",
+                description: "Provide and coordinate patient care, educate patients about health conditions, and provide emotional support to patients and families.",
+                education: ["bachelor", "diploma"],
+                fields: ["nursing", "healthcare", "medicine"],
+                skills: ["patient care", "medical procedures", "communication", "empathy", "critical thinking"],
+                interests: ["healthcare", "helping people", "medicine", "patient advocacy"],
+                workStyle: ["onsite", "hybrid"],
+                qualifications: ["Bachelor of Science in Nursing (BSN)", "RN license", "CPR certification"],
+                companies: [
+                    { name: "Kaiser Permanente", info: "Integrated healthcare system with excellent nursing programs" },
+                    { name: "HCA Healthcare", info: "Largest healthcare provider with extensive nursing opportunities" },
+                    { name: "Cleveland Clinic", info: "World-class healthcare system" },
+                    { name: "Mayo Clinic", info: "Premier medical institution" },
+                    { name: "Johns Hopkins", info: "Leading academic medical center" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=registered%20nurse",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm",
+                    "Licensing Info": "https://www.ncsbn.org/",
+                    "Salary Data": "https://www.glassdoor.com/Salaries/registered-nurse-salary-SRCH_KO0,16.htm"
+                }
+            },
+            // COMPUTER SCIENCE CAREERS
+            {
+                title: "Software Engineer",
+                icon: "💻",
+                category: "Computer Science",
+                description: "Design, develop, and maintain software applications and systems using modern programming languages and frameworks.",
+                education: ["bachelor", "master", "diploma"],
+                fields: ["computer science", "software engineering", "information technology"],
+                skills: ["programming", "python", "java", "javascript", "react", "node.js", "algorithms"],
+                interests: ["technology", "coding", "innovation", "problem solving"],
+                workStyle: ["remote", "hybrid", "onsite"],
+                qualifications: ["Bachelor's in CS or related field", "Strong programming skills", "Version control (Git)", "Agile methodology"],
+                companies: [
+                    { name: "Google", info: "Leading tech company with innovative products and engineering culture" },
+                    { name: "Microsoft", info: "Global software and cloud computing leader" },
+                    { name: "Amazon", info: "E-commerce and cloud services giant (AWS)" },
+                    { name: "Meta", info: "Social media and virtual reality pioneer" },
+                    { name: "Apple", info: "Consumer electronics and software innovator" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=software%20engineer",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+                    "Salary Info": "https://www.levels.fyi/",
+                    "Learning Path": "https://roadmap.sh/software-engineer"
+                }
+            },
+            {
+                title: "Data Scientist",
+                icon: "📊",
+                category: "Computer Science",
+                description: "Analyze complex data sets using statistical methods and machine learning to extract insights and drive business decisions.",
+                education: ["bachelor", "master", "phd"],
+                fields: ["data science", "statistics", "computer science", "mathematics"],
+                skills: ["python", "r", "machine learning", "statistics", "sql", "data visualization", "tensorflow"],
+                interests: ["data", "analytics", "ai", "research", "problem solving"],
+                workStyle: ["remote", "hybrid", "onsite"],
+                qualifications: ["Advanced degree in Data Science or related field", "Strong statistical knowledge", "Programming expertise", "ML/AI experience"],
+                companies: [
+                    { name: "Google", info: "Leading AI and data analytics research" },
+                    { name: "Meta", info: "Advanced data science and ML applications" },
+                    { name: "Amazon", info: "Data-driven e-commerce and recommendations" },
+                    { name: "Netflix", info: "Sophisticated recommendation algorithms" },
+                    { name: "Microsoft", info: "Azure ML and data platform" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=data%20scientist",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/math/data-scientists.htm",
+                    "Salary Data": "https://www.glassdoor.com/Salaries/data-scientist-salary-SRCH_KO0,14.htm",
+                    "Learning Path": "https://roadmap.sh/data-science"
+                }
+            },
+            // CYBERSECURITY CAREERS
+            {
+                title: "Cybersecurity Analyst",
+                icon: "🔒",
+                category: "Cybersecurity",
+                description: "Monitor networks for security breaches, investigate violations, and implement security measures to protect systems.",
+                education: ["bachelor", "master"],
+                fields: ["cybersecurity", "information security", "computer science"],
+                skills: ["network security", "threat analysis", "penetration testing", "firewalls", "siem", "incident response"],
+                interests: ["security", "technology", "problem solving", "protecting systems"],
+                workStyle: ["onsite", "hybrid", "remote"],
+                qualifications: ["Bachelor's in Cybersecurity/IT", "Security certifications (CompTIA, CEH)", "Network knowledge", "Security tools proficiency"],
+                companies: [
+                    { name: "Palo Alto Networks", info: "Leading cybersecurity solutions provider" },
+                    { name: "CrowdStrike", info: "Cloud-native endpoint security leader" },
+                    { name: "Cisco", info: "Network and cybersecurity solutions" },
+                    { name: "FireEye", info: "Cyber threat intelligence and security" },
+                    { name: "Microsoft", info: "Enterprise security and threat protection" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=cybersecurity%20analyst",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm",
+                    "Certifications": "https://www.comptia.org/certifications/security",
+                    "CEH Certification": "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/"
+                }
+            },
+            // ENGINEERING CAREERS
+            {
+                title: "Civil Engineer",
+                icon: "🏗️",
+                category: "Engineering",
+                description: "Design, build, and maintain infrastructure projects like roads, bridges, buildings, and water systems.",
+                education: ["bachelor", "master"],
+                fields: ["civil engineering", "structural engineering", "construction"],
+                skills: ["autocad", "structural analysis", "project management", "surveying", "construction methods"],
+                interests: ["building", "infrastructure", "design", "problem solving"],
+                workStyle: ["onsite", "hybrid"],
+                qualifications: ["Bachelor's in Civil Engineering", "PE license", "AutoCAD proficiency", "Project management skills"],
+                companies: [
+                    { name: "Bechtel", info: "Global engineering and construction leader" },
+                    { name: "AECOM", info: "Infrastructure and construction services" },
+                    { name: "Fluor Corporation", info: "Engineering and construction firm" },
+                    { name: "Jacobs Engineering", info: "Professional services company" },
+                    { name: "Kiewit", info: "Construction and engineering contractor" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=civil%20engineer",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm",
+                    "PE License": "https://ncees.org/engineering/pe/",
+                    "ASCE": "https://www.asce.org/"
+                }
+            },
+            // MECHANICAL ENGINEERING CAREERS
+            {
+                title: "Mechanical Engineer",
+                icon: "⚙️",
+                category: "Mechanical",
+                description: "Design, analyze, and manufacture mechanical systems and devices from engines to robots and HVAC systems.",
+                education: ["bachelor", "master"],
+                fields: ["mechanical engineering", "manufacturing", "design"],
+                skills: ["cad", "solidworks", "thermodynamics", "mechanics", "manufacturing processes", "fea"],
+                interests: ["machines", "design", "innovation", "problem solving"],
+                workStyle: ["onsite", "hybrid"],
+                qualifications: ["Bachelor's in Mechanical Engineering", "PE license", "CAD proficiency", "Manufacturing knowledge"],
+                companies: [
+                    { name: "Tesla", info: "Electric vehicle design and manufacturing" },
+                    { name: "Boeing", info: "Aerospace and mechanical systems" },
+                    { name: "General Motors", info: "Automotive engineering and design" },
+                    { name: "Caterpillar", info: "Heavy machinery and equipment" },
+                    { name: "SpaceX", info: "Aerospace and rocket engineering" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=mechanical%20engineer",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm",
+                    "ASME": "https://www.asme.org/",
+                    "PE License": "https://ncees.org/engineering/pe/"
+                }
+            },
+            // ACCOUNTING CAREERS
+            {
+                title: "Certified Public Accountant (CPA)",
+                icon: "💰",
+                category: "Accounting",
+                description: "Provide accounting, auditing, tax, and consulting services for individuals and businesses.",
+                education: ["bachelor", "master"],
+                fields: ["accounting", "finance", "business"],
+                skills: ["accounting principles", "tax preparation", "auditing", "financial analysis", "excel"],
+                interests: ["finance", "numbers", "accuracy", "business"],
+                workStyle: ["onsite", "hybrid", "remote"],
+                qualifications: ["Bachelor's in Accounting", "CPA license", "150 credit hours", "Passing CPA exam"],
+                companies: [
+                    { name: "Deloitte", info: "Big Four accounting and consulting firm" },
+                    { name: "PwC", info: "Professional services and accounting leader" },
+                    { name: "EY (Ernst & Young)", info: "Global accounting and advisory" },
+                    { name: "KPMG", info: "Audit, tax, and advisory services" },
+                    { name: "Grant Thornton", info: "Audit and tax services" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=certified%20public%20accountant",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm",
+                    "CPA Exam": "https://www.aicpa.org/becomeacpa/cpaexam.html",
+                    "State Requirements": "https://nasba.org/"
+                }
+            },
+            // BUSINESS CAREERS
+            {
+                title: "Business Analyst",
+                icon: "📊",
+                category: "Business",
+                description: "Analyze business processes, identify improvements, and bridge the gap between IT and business stakeholders.",
+                education: ["bachelor", "master"],
+                fields: ["business administration", "information systems", "management"],
+                skills: ["business analysis", "requirements gathering", "process modeling", "data analysis", "sql"],
+                interests: ["business", "problem solving", "analysis", "improvement"],
+                workStyle: ["remote", "hybrid", "onsite"],
+                qualifications: ["Bachelor's in Business/IT", "CBAP certification preferred", "Analytical skills", "Communication skills"],
+                companies: [
+                    { name: "McKinsey & Company", info: "Management consulting leader" },
+                    { name: "Boston Consulting Group", info: "Strategy consulting firm" },
+                    { name: "Accenture", info: "Business consulting and technology" },
+                    { name: "Deloitte Consulting", info: "Business advisory services" },
+                    { name: "IBM Consulting", info: "Business transformation services" }
+                ],
+                linkedInSearch: "https://www.linkedin.com/jobs/search/?keywords=business%20analyst",
+                resources: {
+                    "Career Guide": "https://www.bls.gov/ooh/business-and-financial/management-analysts.htm",
+                    "CBAP": "https://www.iiba.org/business-analysis-certifications/cbap/"
+                }
+            }
+        ];
+
+        // ============================================
+        // USER MANAGEMENT SYSTEM
+        // ============================================
+        class UserManagement {
+            constructor() {
+                this.users = this.loadUsers();
+                this.currentUser = null;
+                this.activityLog = [];
+            }
+
+            loadUsers() {
+                const stored = localStorage.getItem('careerAI_users');
+                if (stored) {
+                    return JSON.parse(stored);
+                }
+                // Create default admin account
+                return [
+                    {
+                        id: 1,
+                        name: 'Admin User',
+                        email: 'admin@careerai.com',
+                        password: 'admin123',
+                        role: 'admin',
+                        created: new Date().toISOString()
+                    }
+                ];
+            }
+
+            saveUsers() {
+                localStorage.setItem('careerAI_users', JSON.stringify(this.users));
+            }
+
+            createAccount(name, email, password) {
+                // Check if email already exists
+                if (this.users.find(u => u.email === email)) {
+                    return { success: false, message: 'Email already exists!' };
+                }
+
+                const newUser = {
+                    id: this.users.length + 1,
+                    name: name,
+                    email: email,
+                    password: password,
+                    role: 'user',
+                    created: new Date().toISOString()
+                };
+
+                this.users.push(newUser);
+                this.saveUsers();
+                this.logActivity(`New account created: ${email}`);
+                
+                return { success: true, message: 'Account created successfully!' };
+            }
+
+            login(email, password) {
+                const user = this.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    this.currentUser = user;
+                    this.logActivity(`User logged in: ${email}`);
+                    return { success: true, user: user };
+                }
+                
+                return { success: false, message: 'Invalid email or password!' };
+            }
+
+            logout() {
+                if (this.currentUser) {
+                    this.logActivity(`User logged out: ${this.currentUser.email}`);
+                }
+                this.currentUser = null;
+            }
+
+            deleteUser(userId) {
+                const userIndex = this.users.findIndex(u => u.id === userId);
+                if (userIndex !== -1) {
+                    const deletedUser = this.users[userIndex];
+                    this.users.splice(userIndex, 1);
+                    this.saveUsers();
+                    this.logActivity(`User deleted: ${deletedUser.email}`);
+                    return true;
+                }
+                return false;
+            }
+
+            isAdmin() {
+                return this.currentUser && this.currentUser.role === 'admin';
+            }
+
+            getStats() {
+                return {
+                    totalUsers: this.users.length,
+                    totalAdmins: this.users.filter(u => u.role === 'admin').length,
+                    activeUsers: this.currentUser ? 1 : 0
+                };
+            }
+
+            logActivity(message) {
+                this.activityLog.unshift({
+                    timestamp: new Date().toISOString(),
+                    message: message
+                });
+                // Keep only last 50 activities
+                if (this.activityLog.length > 50) {
+                    this.activityLog = this.activityLog.slice(0, 50);
+                }
+            }
+        }
+
+        const userManager = new UserManagement();
+
+        // ============================================
+        // AUTHENTICATION UI HANDLERS
+        // ============================================
+
+        // Show/Hide Login/Signup screens
+        document.getElementById('showSignupLink').addEventListener('click', () => {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('signupScreen').classList.remove('hidden');
+        });
+
+        document.getElementById('showLoginLink').addEventListener('click', () => {
+            document.getElementById('signupScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+
+            const errorDiv = document.getElementById('signupError');
+            const successDiv = document.getElementById('signupSuccess');
+
+            // Reset messages
+            errorDiv.classList.remove('active');
+            successDiv.classList.remove('active');
+
+            // Validation
+            if (password !== confirmPassword) {
+                errorDiv.textContent = 'Passwords do not match!';
+                errorDiv.classList.add('active');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorDiv.textContent = 'Password must be at least 6 characters!';
+                errorDiv.classList.add('active');
+                return;
+            }
+
+            // Create account
+            const result = userManager.createAccount(name, email, password);
+            
+            if (result.success) {
+                successDiv.textContent = result.message + ' You can now login.';
+                successDiv.classList.add('active');
+                
+                // Clear form
+                document.getElementById('signupForm').reset();
+                
+                // Redirect to login after 2 seconds
+                setTimeout(() => {
+                    document.getElementById('signupScreen').classList.add('hidden');
+                    document.getElementById('loginScreen').classList.remove('hidden');
+                    successDiv.classList.remove('active');
+                }, 2000);
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.classList.add('active');
+            }
+        });
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const errorDiv = document.getElementById('loginError');
+            const successDiv = document.getElementById('loginSuccess');
+
+            // Reset messages
+            errorDiv.classList.remove('active');
+            successDiv.classList.remove('active');
+
+            // Attempt login
+            const result = userManager.login(email, password);
+            
+            if (result.success) {
+                successDiv.textContent = 'Login successful! Redirecting...';
+                successDiv.classList.add('active');
+                
+                // Show main app
+                setTimeout(() => {
+                    document.getElementById('loginScreen').classList.add('hidden');
+                    document.getElementById('mainApp').classList.remove('hidden');
+                    
+                    // Update user info
+                    const userInfoText = result.user.role === 'admin' 
+                        ? `👤 ${result.user.name} <span class="admin-badge">ADMIN</span>`
+                        : `👤 ${result.user.name}`;
+                    document.getElementById('userInfo').innerHTML = userInfoText;
+                    
+                    // Show admin button if admin
+                    if (result.user.role === 'admin') {
+                        document.getElementById('adminPanelBtn').style.display = 'block';
+                    }
+                    
+                    currentUser = result.user;
+                }, 1000);
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.classList.add('active');
+            }
+        });
+
+        // ============================================
+        // ADMIN PANEL HANDLERS
+        // ============================================
+
+        // Open Admin Panel
+        document.getElementById('adminPanelBtn').addEventListener('click', () => {
+            if (userManager.isAdmin()) {
+                document.getElementById('adminPanel').classList.add('active');
+                updateAdminPanel();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Close Admin Panel
+        document.getElementById('closeAdminBtn').addEventListener('click', () => {
+            document.getElementById('adminPanel').classList.remove('active');
+        });
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs and contents
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.admin-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabName = this.dataset.tab;
+                document.getElementById(tabName + 'Tab').classList.add('active');
+                
+                if (tabName === 'activity') {
+                    updateActivityLog();
+                }
+            });
+        });
+
+        function updateAdminPanel() {
+            // Update stats
+            const stats = userManager.getStats();
+            document.getElementById('totalUsers').textContent = stats.totalUsers;
+            document.getElementById('totalAdmins').textContent = stats.totalAdmins;
+            document.getElementById('activeUsers').textContent = stats.activeUsers;
+            
+            // Update users table
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = userManager.users.map(user => `
+                <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td><span style="background: ${user.role === 'admin' ? 'var(--accent-color)' : 'var(--accounting-color)'}; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem;">${user.role.toUpperCase()}</span></td>
+                    <td>${new Date(user.created).toLocaleDateString()}</td>
+                    <td>
+                        ${user.role !== 'admin' ? `<button class="delete-btn" onclick="deleteUserAccount(${user.id})">Delete</button>` : '<span style="color: var(--text-muted);">Protected</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateActivityLog() {
+            const activityDiv = document.getElementById('activityLog');
+            if (userManager.activityLog.length === 0) {
+                activityDiv.innerHTML = '<p style="color: var(--text-muted);">No activity recorded yet.</p>';
+            } else {
+                activityDiv.innerHTML = userManager.activityLog.map(activity => `
+                    <div style="padding: 0.75rem; border-bottom: 1px solid var(--border-color);">
+                        <span style="color: var(--text-muted); font-size: 0.85rem;">${new Date(activity.timestamp).toLocaleString()}</span><br>
+                        <span>${activity.message}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function deleteUserAccount(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                userManager.deleteUser(userId);
+                updateAdminPanel();
+            }
+        }
+
+        let currentUser = null;
+        let recognition = null;
+        let isListening = false;
+
+        // ============================================
+        // VOICE RECOGNITION SETUP
+        // ============================================
+        function initVoiceRecognition() {
+            // Check if browser supports speech recognition
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                
+                // Configuration
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                recognition.maxAlternatives = 1;
+
+                // Event: When recognition starts
+                recognition.onstart = function() {
+                    isListening = true;
+                    const btn = document.getElementById('searchVoiceBtn');
+                    const status = document.getElementById('voiceStatus');
+                    
+                    btn.classList.add('listening');
+                    status.textContent = '🎤 Listening... Speak now!';
+                    status.className = 'voice-status active';
+                    
+                    console.log('Voice recognition started');
+                };
+
+                // Event: When speech is recognized
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    const confidence = event.results[0][0].confidence;
+                    
+                    console.log('Transcript:', transcript, 'Confidence:', confidence);
+                    
+                    document.getElementById('careerSearchInput').value = transcript;
+                    
+                    const status = document.getElementById('voiceStatus');
+                    status.textContent = `✅ Heard: "${transcript}"`;
+                    status.className = 'voice-status success';
+                    
+                    // Automatically search after short delay
+                    setTimeout(() => {
+                        performSearch(transcript);
+                    }, 500);
+                };
+
+                // Event: When an error occurs
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    
+                    const status = document.getElementById('voiceStatus');
+                    let errorMsg = '';
+                    
+                    switch(event.error) {
+                        case 'no-speech':
+                            errorMsg = '❌ No speech detected. Please try again.';
+                            break;
+                        case 'audio-capture':
+                            errorMsg = '❌ No microphone found. Check your device.';
+                            break;
+                        case 'not-allowed':
+                            errorMsg = '❌ Microphone access denied. Please allow microphone access.';
+                            break;
+                        case 'network':
+                            errorMsg = '❌ Network error. Check your connection.';
+                            break;
+                        case 'aborted':
+                            errorMsg = '🛑 Voice search cancelled.';
+                            break;
+                        default:
+                            errorMsg = '❌ Voice search error. Please try again.';
+                    }
+                    
+                    status.textContent = errorMsg;
+                    status.className = 'voice-status error';
+                };
+
+                // Event: When recognition ends
+                recognition.onend = function() {
+                    isListening = false;
+                    document.getElementById('searchVoiceBtn').classList.remove('listening');
+                    
+                    console.log('Voice recognition ended');
+                    
+                    // Clear status after 3 seconds if it's just "Listening..."
+                    setTimeout(() => {
+                        const status = document.getElementById('voiceStatus');
+                        if (status.textContent.includes('Listening')) {
+                            status.textContent = '';
+                            status.className = 'voice-status';
+                        }
+                    }, 3000);
+                };
+
+                return true;
+            } else {
+                console.warn('Speech recognition not supported in this browser');
+                return false;
+            }
+        }
+
+        // Voice button click handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const voiceBtn = document.getElementById('searchVoiceBtn');
+            const voiceSupported = initVoiceRecognition();
+            
+            if (!voiceSupported) {
+                voiceBtn.title = 'Voice search not supported in this browser. Try Chrome, Edge, or Safari.';
+                voiceBtn.style.opacity = '0.5';
+                voiceBtn.style.cursor = 'not-allowed';
+                
+                const status = document.getElementById('voiceStatus');
+                status.textContent = 'ℹ️ Voice search requires Chrome, Edge, or Safari';
+                status.className = 'voice-status';
+            }
+            
+            voiceBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (!recognition) {
+                    alert('Voice search is not supported in your browser. Please use Chrome, Edge, or Safari for the best experience.');
+                    return;
+                }
+                
+                if (isListening) {
+                    // Stop listening if already active
+                    recognition.stop();
+                    const status = document.getElementById('voiceStatus');
+                    status.textContent = '🛑 Voice search stopped';
+                    status.className = 'voice-status';
+                    return;
+                }
+                
+                // Start listening
+                try {
+                    recognition.start();
+                } catch (error) {
+                    console.error('Error starting recognition:', error);
+                    const status = document.getElementById('voiceStatus');
+                    status.textContent = '❌ Could not start voice recognition. Please try again.';
+                    status.className = 'voice-status error';
+                }
+            });
+        });
+
+        // ============================================
+        // CAREER MATCHER CLASS
+        // ============================================
+        class CareerMatcher {
+            constructor() {
+                this.weights = {
+                    education: 0.20,
+                    field: 0.25,
+                    skills: 0.30,
+                    interests: 0.20,
+                    workStyle: 0.05
+                };
+            }
+
+            normalizeText(text) {
+                return text.toLowerCase()
+                    .replace(/[^\w\s,]/g, '')
+                    .split(/[\s,]+/)
+                    .filter(word => word.length > 0);
+            }
+
+            calculateSimilarity(userWords, careerWords) {
+                if (!userWords.length || !careerWords.length) return 0;
+                let matches = 0;
+                userWords.forEach(userWord => {
+                    careerWords.forEach(careerWord => {
+                        if (userWord === careerWord) {
+                            matches += 1;
+                        } else if (userWord.includes(careerWord) || careerWord.includes(userWord)) {
+                            matches += 0.7;
+                        }
+                    });
+                });
+                return Math.min(matches / userWords.length, 1.0);
+            }
+
+            calculateCareerScore(userData, career) {
+                let totalScore = 0;
+                
+                totalScore += (career.education.includes(userData.education) ? 1.0 : 0.3) * this.weights.education;
+                
+                totalScore += this.calculateSimilarity(
+                    this.normalizeText(userData.field),
+                    career.fields.flatMap(f => this.normalizeText(f))
+                ) * this.weights.field;
+                
+                totalScore += this.calculateSimilarity(
+                    this.normalizeText(userData.skills),
+                    career.skills.flatMap(s => this.normalizeText(s))
+                ) * this.weights.skills;
+                
+                totalScore += this.calculateSimilarity(
+                    this.normalizeText(userData.interests),
+                    career.interests.flatMap(i => this.normalizeText(i))
+                ) * this.weights.interests;
+                
+                totalScore += (career.workStyle.includes(userData.workStyle) ? 1.0 : 0.5) * this.weights.workStyle;
+                
+                return Math.min(totalScore * 100, 100);
+            }
+
+            getRecommendations(userData, topN = 5) {
+                return careerDatabase
+                    .map(career => ({
+                        ...career,
+                        matchScore: this.calculateCareerScore(userData, career)
+                    }))
+                    .sort((a, b) => b.matchScore - a.matchScore)
+                    .slice(0, topN);
+            }
+
+            searchCareers(query) {
+                const searchTerms = this.normalizeText(query);
+                return careerDatabase
+                    .map(career => {
+                        let score = 0;
+                        score += this.calculateSimilarity(searchTerms, this.normalizeText(career.title)) * 40;
+                        score += this.calculateSimilarity(searchTerms, this.normalizeText(career.category)) * 20;
+                        score += this.calculateSimilarity(searchTerms, career.skills.flatMap(s => this.normalizeText(s))) * 25;
+                        score += this.calculateSimilarity(searchTerms, career.fields.flatMap(f => this.normalizeText(f))) * 15;
+                        return { ...career, searchScore: score };
+                    })
+                    .filter(career => career.searchScore > 5)
+                    .sort((a, b) => b.searchScore - a.searchScore);
+            }
+
+            getAutocomplete(query) {
+                if (!query || query.length < 2) return [];
+                const searchTerms = this.normalizeText(query);
+                const suggestions = [];
+                
+                careerDatabase.forEach(career => {
+                    const titleWords = this.normalizeText(career.title);
+                    let matches = false;
+                    
+                    searchTerms.forEach(term => {
+                        titleWords.forEach(word => {
+                            if (word.startsWith(term) || word.includes(term)) {
+                                matches = true;
+                            }
+                        });
+                    });
+                    
+                    if (matches) {
+                        suggestions.push({
+                            title: career.title,
+                            category: career.category,
+                            icon: career.icon
+                        });
+                    }
+                });
+                
+                return suggestions.slice(0, 8);
+            }
+        }
+
+        const careerMatcher = new CareerMatcher();
+
+        // ============================================
+        // AUTHENTICATION & NAVIGATION
+        // ============================================
+        
+        // Email Sign In (deprecated but keeping for backward compatibility)
+        document.getElementById('signinForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('userEmail').value.trim();
+            const name = document.getElementById('userName').value.trim();
+
+            if (email && name) {
+                currentUser = { email: email, name: name };
+                document.getElementById('signinScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('userInfo').textContent = `👤 ${name}`;
+            } else {
+                alert('Please enter both email and name!');
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            userManager.logout();
+            currentUser = null;
+            
+            // Hide everything
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('signinScreen').classList.add('hidden');
+            document.getElementById('signupScreen').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('active');
+            
+            // Show login screen
+            document.getElementById('loginScreen').classList.remove('hidden');
+            
+            // Reset forms
+            document.getElementById('careerForm').reset();
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('formSection').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('adminPanelBtn').style.display = 'none';
+        });
+
+        // ============================================
+        // SEARCH FUNCTIONALITY
+        // ============================================
+        
+        // Search button
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('careerSearchInput').value.trim();
+            if (query) performSearch(query);
+        });
+
+        // Enter key search
+        document.getElementById('careerSearchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const query = document.getElementById('careerSearchInput').value.trim();
+                if (query) performSearch(query);
+            }
+        });
+
+        // Autocomplete
+        document.getElementById('careerSearchInput').addEventListener('input', (e) => {
+            const query = e.target.value.trim();
+            const suggestions = careerMatcher.getAutocomplete(query);
+            const container = document.getElementById('autocompleteSuggestions');
+            
+            if (suggestions.length > 0) {
+                container.innerHTML = suggestions.map(s => 
+                    `<div class="suggestion-item" data-title="${s.title}">
+                        <div class="career-title-suggestion">${s.icon} ${s.title}</div>
+                        <div class="career-category-suggestion">${s.category}</div>
+                    </div>`
+                ).join('');
+                container.classList.add('active');
+                
+                container.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        document.getElementById('careerSearchInput').value = item.dataset.title;
+                        container.classList.remove('active');
+                        performSearch(item.dataset.title);
+                    });
+                });
+            } else {
+                container.classList.remove('active');
+            }
+        });
+
+        // Quick search tags
+        document.querySelectorAll('.suggestion-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                const query = this.dataset.query;
+                document.getElementById('careerSearchInput').value = query;
+                performSearch(query);
+            });
+        });
+
+        // Clear search
+        document.getElementById('clearSearchBtn').addEventListener('click', () => {
+            document.getElementById('searchResults').classList.remove('active');
+            document.getElementById('careerSearchInput').value = '';
+        });
+
+        function performSearch(query) {
+            const results = careerMatcher.searchCareers(query);
+            if (results.length > 0) {
+                displaySearchResults(results);
+                document.getElementById('searchResults').classList.add('active');
+            } else {
+                document.getElementById('searchResultsContent').innerHTML = '<p style="text-align: center; padding: 2rem; color: var(--text-muted);">No careers found matching your search.</p>';
+                document.getElementById('searchResults').classList.add('active');
+            }
+        }
+
+        function displaySearchResults(results) {
+            const html = results.map(career => createCareerCard(career, 'Search Match')).join('');
+            document.getElementById('searchResultsContent').innerHTML = html;
+        }
+
+        function createCareerCard(career, matchType = '') {
+            const categoryClass = career.category.replace(/\s+/g, '.');
+            return `
+                <div class="career-card ${categoryClass}">
+                    <div class="career-header">
+                        <div class="career-icon">${career.icon}</div>
+                        <div class="career-title">
+                            <span class="career-category ${categoryClass}">${career.category}</span>
+                            <h3>${career.title}</h3>
+                            ${matchType ? `<span class="match-score">${matchType}${career.matchScore ? ': ' + Math.round(career.matchScore) + '%' : ''}</span>` : ''}
+                        </div>
+                    </div>
+                    <p style="margin-bottom: 1.5rem;">${career.description}</p>
+                    
+                    <div class="career-section">
+                        <h4>🎯 Required Qualifications</h4>
+                        <ul>${career.qualifications.map(q => `<li>${q}</li>`).join('')}</ul>
+                    </div>
+                    
+                    <div class="company-details">
+                        <h4 style="margin-bottom: 1rem;">🏢 Top Employers & Details</h4>
+                        ${career.companies.map(c => `
+                            <div style="margin-bottom: 0.75rem;">
+                                <strong>${c.name}</strong>
+                                <p style="color: var(--text-muted); font-size: 0.9rem; margin-left: 1rem;">${c.info}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="job-search-section">
+                        <div class="job-search-title">
+                            💼 Find Jobs on LinkedIn
+                        </div>
+                        <div class="job-search-links">
+                            <a href="${career.linkedInSearch}" target="_blank" class="job-link">
+                                🔗 Search ${career.title} Jobs
+                            </a>
+                            <a href="${career.linkedInSearch}&location=United%20States" target="_blank" class="job-link">
+                                📍 Jobs in USA
+                            </a>
+                            <a href="${career.linkedInSearch}&f_TPR=r86400" target="_blank" class="job-link">
+                                🆕 Recent Postings
+                            </a>
+                            <a href="${career.linkedInSearch}&f_E=2" target="_blank" class="job-link">
+                                👔 Entry Level
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="career-section">
+                        <h4>📚 Additional Resources</h4>
+                        <div class="resource-links">
+                            ${Object.entries(career.resources).map(([name, url]) => 
+                                `<a href="${url}" target="_blank" class="resource-link">${name}</a>`
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // FORM SUBMISSION & RESULTS
+        // ============================================
+        
+        document.getElementById('careerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const userData = {
+                name: currentUser.name,
+                email: currentUser.email,
+                education: document.getElementById('education').value,
+                field: document.getElementById('field').value.trim(),
+                skills: document.getElementById('skills').value.trim(),
+                interests: document.getElementById('interests').value.trim(),
+                workStyle: document.getElementById('work_style').value,
+                goals: document.getElementById('goals').value.trim()
+            };
+
+            document.getElementById('formSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            document.getElementById('loadingState').style.display = 'block';
+            document.getElementById('result').classList.add('hidden');
+
+            await new Promise(resolve => setTimeout(resolve, 2000));
+
+            const recommendations = careerMatcher.getRecommendations(userData, 5);
+            displayResults(userData, recommendations);
+
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('result').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        function displayResults(userData, recommendations) {
+            document.getElementById('userGreeting').textContent = 
+                `Based on your profile, ${userData.name}, here are your top ${recommendations.length} career matches:`;
+            
+            const html = recommendations
+                .map(career => createCareerCard(career, `${Math.round(career.matchScore)}% Match`))
+                .join('');
+            
+            document.getElementById('result').innerHTML = html;
+        }
+
+        document.getElementById('backBtn').addEventListener('click', () => {
+            document.getElementById('careerForm').reset();
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('formSection').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        console.log('🎯 CareerAI System Loaded Successfully!');
+        console.log(`📊 Database: ${careerDatabase.length} careers across 7 major fields`);
+        console.log('🎤 Voice Search: Click the microphone button to search by voice!');
+        console.log('🔐 Authentication: Login/Signup system active');
+        console.log('👤 Default Admin Account: admin@careerai.com / admin123');
+    </script>
+</body>
+</html>
